@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dental Sonrisa — Tu Mejor Sonrisa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0ea5e9;--blue2:#38bdf8;--bg:#f8fafc;--card:#fff;--txt:#0f172a;--muted:#64748b;--line:#e2e8f0}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;overflow-x:hidden}
+
+nav{position:fixed;top:0;width:100%;padding:16px 6%;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);z-index:100;border-bottom:1px solid var(--line)}
+.logo{font-family:'Plus Jakarta Sans';font-size:22px;letter-spacing:-.5px;color:var(--blue);font-weight:800}
+nav ul{display:flex;gap:30px;list-style:none}
+nav a{color:var(--txt);text-decoration:none;font-size:14px;font-weight:600;transition:.3s}
+nav a:hover{color:var(--blue)}
+.btn-nav{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:11px 26px;border-radius:40px;font-weight:700;text-decoration:none;font-size:13px;transition:.3s;box-shadow:0 6px 20px rgba(14,165,233,.3)}
+.btn-nav:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(14,165,233,.45)}
+@media(max-width:820px){nav ul{display:none}}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 60px;position:relative;overflow:hidden;background:linear-gradient(180deg,#e0f2fe 0%,var(--bg) 100%)}
+.hero-img{width:min(440px,80vw);border-radius:50% 50% 48% 52%/55% 55% 45% 45%;box-shadow:0 30px 80px rgba(14,165,233,.25);margin-bottom:36px;object-fit:cover;aspect-ratio:1/1;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.hero h1{font-family:'Plus Jakarta Sans';font-size:clamp(44px,8vw,84px);line-height:1;letter-spacing:-2px;color:var(--txt);font-weight:800}
+.hero h1 span{color:var(--blue);display:block}
+.hero .sub{margin-top:16px;font-size:clamp(14px,2vw,18px);letter-spacing:4px;text-transform:uppercase;color:var(--blue);font-weight:700}
+.hero p{max-width:540px;margin:22px auto;color:var(--muted);font-size:16px;line-height:1.7}
+.cta{display:inline-block;margin-top:8px;padding:16px 44px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;font-weight:800;letter-spacing:1px;border-radius:50px;text-decoration:none;transition:.35s;box-shadow:0 12px 40px rgba(14,165,233,.4);font-size:14px}
+.cta:hover{transform:translateY(-3px);box-shadow:0 18px 55px rgba(14,165,233,.55)}
+.hero-badges{display:flex;gap:26px;margin-top:36px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:13px;font-weight:600}
+
+section{padding:100px 6%}
+.sec-title{font-family:'Plus Jakarta Sans';font-size:clamp(32px,5vw,52px);letter-spacing:-1.5px;text-align:center;margin-bottom:10px;font-weight:800}
+.sec-title span{color:var(--blue)}
+.sec-sub{text-align:center;color:var(--muted);margin-bottom:56px;font-size:15px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;max-width:1200px;margin:0 auto}
+.serv{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.4s;box-shadow:0 4px 20px rgba(15,23,42,.05)}
+.serv:hover{border-color:var(--blue2);transform:translateY(-8px);box-shadow:0 24px 60px rgba(14,165,233,.18)}
+.serv-img{width:100%;height:210px;object-fit:cover;transition:.5s}
+.serv:hover .serv-img{transform:scale(1.05)}
+.serv-body{padding:28px}
+.serv .ico{font-size:28px;margin-bottom:12px;display:block}
+.serv h3{font-family:'Plus Jakarta Sans';font-size:20px;margin-bottom:10px;font-weight:700}
+.serv p{color:var(--muted);font-size:14px;line-height:1.65;margin-bottom:18px}
+.serv .foot{display:flex;justify-content:space-between;align-items:center}
+.price{font-family:'Plus Jakarta Sans';font-size:19px;color:var(--blue);font-weight:800}
+.mini-cta{font-size:12px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--blue),var(--blue2));text-decoration:none;padding:9px 18px;border-radius:30px;transition:.3s}
+.mini-cta:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(14,165,233,.4)}
+
+#galeria{background:#fff}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;max-width:1200px;margin:0 auto}
+.gal img{width:100%;height:280px;object-fit:cover;border-radius:18px;transition:.45s;cursor:pointer;box-shadow:0 4px 20px rgba(15,23,42,.06)}
+.gal img:hover{transform:scale(1.03);box-shadow:0 16px 40px rgba(14,165,233,.2)}
+
+#resenas{background:linear-gradient(180deg,#fff,#e0f2fe)}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:1100px;margin:0 auto}
+.res{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 28px;transition:.35s;box-shadow:0 4px 20px rgba(15,23,42,.05)}
+.res:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(14,165,233,.15)}
+.res .stars{color:#fbbf24;font-size:16px;margin-bottom:14px;letter-spacing:2px}
+.res p{color:var(--txt);font-size:15px;line-height:1.7;font-style:italic;margin-bottom:16px}
+.res .name{color:var(--blue);font-size:13px;letter-spacing:1px;text-transform:uppercase;font-weight:700}
+
+#cita{background:var(--bg)}
+.form-box{max-width:580px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:46px 38px;box-shadow:0 20px 60px rgba(15,23,42,.08)}
+.form-box label{display:block;font-size:12px;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase;margin-bottom:8px;margin-top:20px;font-weight:700}
+.form-box label:first-child{margin-top:0}
+.form-box input,.form-box select{width:100%;padding:15px 18px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:15px;font-family:'Inter';transition:.25s}
+.form-box input:focus,.form-box select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(14,165,233,.15)}
+.form-box button{margin-top:34px;width:100%;padding:17px;background:linear-gradient(135deg,var(--blue),var(--blue2));border:none;border-radius:14px;color:#fff;font-weight:800;font-size:15px;letter-spacing:1px;cursor:pointer;transition:.3s}
+.form-box button:hover{transform:translateY(-2px);box-shadow:0 14px 45px rgba(14,165,233,.4)}
+
+.faq{max-width:760px;margin:0 auto}
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:14px;overflow:hidden;transition:.3s}
+.faq-item:hover{border-color:var(--blue2)}
+.faq-q{padding:22px 26px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:700}
+.faq-q .plus{color:var(--blue);font-size:22px;transition:.3s}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:.4s;padding:0 26px;color:var(--muted);font-size:14px;line-height:1.7}
+.faq-item.open .faq-a{max-height:200px;padding:0 26px 22px}
+
+footer{background:#0f172a;color:#cbd5e1;padding:60px 6% 30px;text-align:center}
+footer .f-logo{font-family:'Plus Jakarta Sans';font-size:26px;letter-spacing:-.5px;color:var(--blue2);margin-bottom:16px;font-weight:800}
+footer .f-info{font-size:14px;line-height:2;margin-bottom:22px}
+footer .f-info a{color:var(--blue2);text-decoration:none}
+footer .f-copy{color:#475569;font-size:12px;border-top:1px solid #1e293b;padding-top:24px;margin-top:24px}
+
+.wa-float{position:fixed;bottom:24px;right:24px;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(37,211,102,.45);z-index:200;transition:.3s;animation:pulse 2.5s infinite}
+.wa-float:hover{transform:scale(1.1)}
+.wa-float svg{width:34px;height:34px;fill:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 8px 30px rgba(37,211,102,.45)}50%{box-shadow:0 8px 45px rgba(37,211,102,.7)}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo" id="logo">Dental Sonrisa</div>
+  <ul>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#cita">Agendar</a></li>
+  </ul>
+  <a class="btn-nav" id="navWa" href="#">Agendar Cita</a>
+</nav>
+
+<header class="hero">
+  <img class="hero-img" id="heroImg" src="img/hero.jpg" alt="Dental Sonrisa">
+  <h1 id="heroT1">DENTAL</h1>
+  <h1><span id="heroT2">SONRISA</span></h1>
+  <div class="sub" id="heroSub">Tu Mejor Sonrisa</div>
+  <p id="heroDesc"></p>
+  <a class="cta" id="heroWa" href="#">AGENDAR POR WHATSAPP</a>
+  <div class="hero-badges">
+    <span>⭐ 5.0 en Google</span>
+    <span>🦷 +5,000 pacientes</span>
+    <span>⚕️ Tecnología de punta</span>
+  </div>
+</header>
+
+<section id="servicios">
+  <h2 class="sec-title">Nuestros <span>Servicios</span></h2>
+  <p class="sec-sub">Tratamientos de alta calidad con tecnología de vanguardia</p>
+  <div class="grid" id="servGrid"></div>
+</section>
+
+<section id="galeria">
+  <h2 class="sec-title">Nuestra <span>Clínica</span></h2>
+  <p class="sec-sub">Un espacio moderno y confiable</p>
+  <div class="gal" id="galGrid"></div>
+</section>
+
+<section id="resenas">
+  <h2 class="sec-title">Lo que dicen <span>nuestros pacientes</span></h2>
+  <p class="sec-sub">Sonrisas que hablan por sí solas</p>
+  <div class="res-grid" id="resGrid"></div>
+</section>
+
+<section id="cita">
+  <h2 class="sec-title">Agenda tu <span>Cita</span></h2>
+  <p class="sec-sub">Te confirmamos por WhatsApp al instante</p>
+  <div class="form-box">
+    <label>Nombre completo</label>
+    <input id="fNombre" type="text" placeholder="Tu nombre">
+    <label>Servicio</label>
+    <select id="fServicio"></select>
+    <label>Fecha</label>
+    <input id="fFecha" type="date">
+    <label>Hora</label>
+    <input id="fHora" type="time">
+    <button onclick="agendar()">Confirmar Cita</button>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="sec-title">Preguntas <span>Frecuentes</span></h2>
+  <p class="sec-sub">Todo lo que necesitas saber</p>
+  <div class="faq" id="faqGrid"></div>
+</section>
+
+<footer>
+  <div class="f-logo" id="fLogo">Dental Sonrisa</div>
+  <div class="f-info" id="fInfo"></div>
+  <div class="f-copy">© <span id="year"></span> Dental Sonrisa — Todos los derechos reservados</div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.464 3.488"/></svg>
+</a>
+
+<script>
+let D = {};
+const WA = (msg) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+async function init(){
+  try{ D = await (await fetch('data.json')).json(); }catch(e){ console.warn('data.json no cargado', e); }
+  document.getElementById('logo').textContent = D.negocio || 'Dental Sonrisa';
+  document.getElementById('fLogo').textContent = D.negocio || 'Dental Sonrisa';
+  if(D.hero){
+    document.getElementById('heroImg').src = D.hero.imagen || 'img/hero.jpg';
+    document.getElementById('heroT1').textContent = D.hero.titulo || 'DENTAL';
+    document.getElementById('heroT2').textContent = D.hero.titulo2 || 'SONRISA';
+    document.getElementById('heroSub').textContent = D.hero.subtitulo || '';
+  }
+  document.getElementById('heroDesc').textContent = D.descripcion || '';
+  document.getElementById('year').textContent = new Date().getFullYear();
+  document.getElementById('fInfo').innerHTML = `📍 ${D.direccion||''}<br>🕐 ${D.horario||''}<br>📱 <a href="${WA('Hola, quiero información')}" target="_blank">${D.telefono||''}</a><br>📸 ${D.instagram||''}`;
+  document.getElementById('heroWa').href = WA('Hola, quiero agendar una cita en Dental Sonrisa');
+  document.getElementById('navWa').href = WA('Hola, quiero agendar una cita en Dental Sonrisa');
+  document.getElementById('waFloat').href = WA('Hola, quiero información sobre Dental Sonrisa');
+
+  const sg = document.getElementById('servGrid');
+  const sel = document.getElementById('fServicio');
+  (D.servicios||[]).forEach(s=>{
+    sg.insertAdjacentHTML('beforeend', `
+      <div class="serv reveal">
+        <img class="serv-img" src="${s.imagen}" alt="${s.nombre}" loading="lazy">
+        <div class="serv-body">
+          <span class="ico">${s.icono||'🦷'}</span>
+          <h3>${s.nombre}</h3>
+          <p>${s.descripcion}</p>
+          <div class="foot">
+            <span class="price">${s.precio}</span>
+            <a class="mini-cta" href="${WA('Hola, quiero información sobre: '+s.nombre)}" target="_blank">Agendar</a>
+          </div>
+        </div>
+      </div>`);
+    sel.insertAdjacentHTML('beforeend', `<option value="${s.nombre}">${s.nombre}</option>`);
+  });
+
+  const gg = document.getElementById('galGrid');
+  (D.galeria||[]).forEach(g=>gg.insertAdjacentHTML('beforeend', `<img class="reveal" src="${g}" alt="Galería" loading="lazy">`));
+
+  const rg = document.getElementById('resGrid');
+  (D.resenas||[]).forEach(r=>{
+    rg.insertAdjacentHTML('beforeend', `
+      <div class="res reveal">
+        <div class="stars">${'★'.repeat(r.estrellas||5)}</div>
+        <p>“${r.texto}”</p>
+        <div class="name">— ${r.nombre}</div>
+      </div>`);
+  });
+
+  const fg = document.getElementById('faqGrid');
+  (D.faq||[]).forEach(f=>{
+    fg.insertAdjacentHTML('beforeend', `
+      <div class="faq-item" onclick="this.classList.toggle('open')">
+        <div class="faq-q">${f.p}<span class="plus">+</span></div>
+        <div class="faq-a">${f.r}</div>
+      </div>`);
+  });
+
+  const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+
+function agendar(){
+  const n = document.getElementById('fNombre').value.trim();
+  const s = document.getElementById('fServicio').value;
+  const f = document.getElementById('fFecha').value;
+  const h = document.getElementById('fHora').value;
+  if(!n || !f || !h){ alert('Completa nombre, fecha y hora'); return; }
+  const msg = `Hola, soy ${n}. Quiero agendar una cita:\n🦷 Servicio: ${s}\n📅 Fecha: ${f}\n🕐 Hora: ${h}`;
+  window.open(WA(msg), '_blank');
+}
+
+init();
+</script>
+</body>
+</html>

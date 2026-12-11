@@ -1,0 +1,29 @@
+{
+  "negocio": "Dental Sonrisa",
+  "slogan": "Tu Mejor Sonrisa",
+  "descripcion": "Clínica dental de alta tecnología en Managua. Odontología estética, ortodoncia e implantes con atención personalizada y profesional.",
+  "telefono": "50588889012",
+  "whatsapp": "50588889012",
+  "direccion": "Plaza España, Managua, Nicaragua",
+  "horario": "Lun - Sáb: 8:00 AM - 6:00 PM",
+  "instagram": "@dentalsonrisa",
+  "paleta": { "primario": "#0ea5e9", "secundario": "#38bdf8", "fondo": "#f8fafc", "tarjeta": "#ffffff", "texto": "#0f172a", "muted": "#64748b" },
+  "hero": { "imagen": "img/hero.jpg", "titulo": "DENTAL", "titulo2": "SONRISA", "subtitulo": "Tu Mejor Sonrisa" },
+  "servicios": [
+    { "nombre": "Diseño de Sonrisa", "descripcion": "Tratamiento estético personalizado con tecnología digital de vanguardia.", "precio": "Desde C$3,500", "imagen": "img/sonrisa.jpg", "icono": "😁" },
+    { "nombre": "Ortodoncia", "descripcion": "Brackets metálicos, estéticos y alineadores transparentes.", "precio": "Desde C$1,200/mes", "imagen": "img/ortodoncia.jpg", "icono": "🦷" },
+    { "nombre": "Implantes Dentales", "descripcion": "Implantes de titanio con garantía y tecnología de punta.", "precio": "Desde C$8,000", "imagen": "img/atencion.jpg", "icono": "⚕️" }
+  ],
+  "galeria": [ "img/hero.jpg", "img/sonrisa.jpg", "img/ortodoncia.jpg", "img/atencion.jpg" ],
+  "resenas": [
+    { "nombre": "Laura M.", "texto": "Excelente atención, mi sonrisa quedó increíble. 100% recomendada.", "estrellas": 5 },
+    { "nombre": "Carlos R.", "texto": "La clínica es moderna y el trato muy profesional. Sin dudas volveré.", "estrellas": 5 },
+    { "nombre": "María José P.", "texto": "El tratamiento de ortodoncia fue cómodo y con resultados visibles rápido.", "estrellas": 5 }
+  ],
+  "faq": [
+    { "p": "¿Aceptan seguros dentales?", "r": "Sí, trabajamos con las principales aseguradoras del país." },
+    { "p": "¿Duele el tratamiento?", "r": "Usamos anestesia moderna y técnicas mínimamente invasivas para tu comodidad." },
+    { "p": "¿Ofrecen financiamiento?", "r": "Sí, contamos con planes de pago flexibles sin intereses." }
+  ],
+  "admin": { "usuario": "admin", "clave": "dental2024" }
+}

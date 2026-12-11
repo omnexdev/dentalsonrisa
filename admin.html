@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — Dental Sonrisa</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--blue:#0ea5e9;--blue2:#38bdf8;--bg:#f8fafc;--card:#fff;--txt:#0f172a;--muted:#64748b;--line:#e2e8f0}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;min-height:100vh;padding:40px 6%}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px;flex-wrap:wrap;gap:16px}
+h1{font-family:'Plus Jakarta Sans';font-size:30px;color:var(--blue);font-weight:800}
+.btn{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;padding:12px 26px;border-radius:40px;font-weight:700;cursor:pointer;font-size:13px;transition:.3s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(14,165,233,.35)}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid rgba(14,165,233,.45)}
+.btn.ghost:hover{background:rgba(14,165,233,.08);box-shadow:none}
+.login{max-width:420px;margin:8vh auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px 34px;text-align:center;box-shadow:0 20px 60px rgba(15,23,42,.08)}
+.login h2{font-family:'Plus Jakarta Sans';font-size:24px;color:var(--blue);margin-bottom:6px;font-weight:800}
+.login p{color:var(--muted);font-size:13px;margin-bottom:24px}
+.login input{width:100%;padding:14px 16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--txt);font-size:15px;margin-bottom:14px;font-family:'Inter'}
+.login input:focus{outline:none;border-color:var(--blue)}
+.login button{width:100%;margin-top:8px}
+.panel{display:none}.panel.show{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;margin-bottom:22px;box-shadow:0 4px 20px rgba(15,23,42,.04)}
+.card h3{font-family:'Plus Jakarta Sans';font-size:19px;color:var(--blue);margin-bottom:18px;font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:11px;letter-spacing:1.5px;color:var(--blue);text-transform:uppercase;margin-bottom:6px;margin-top:14px;font-weight:700}
+input,textarea,select{width:100%;padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--txt);font-size:14px;font-family:'Inter';transition:.25s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(14,165,233,.15)}
+textarea{min-height:80px;resize:vertical}
+.item{background:#f1f5f9;border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+.remove{color:#ef4444;cursor:pointer;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:8px;display:inline-block}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:14px 28px;border-radius:40px;font-weight:800;font-size:13px;transition:.4s;z-index:999;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.foot-note{color:var(--muted);font-size:12px;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="login" id="loginBox">
+  <h2>DENTAL SONRISA</h2>
+  <p>Panel de administración</p>
+  <input id="u" placeholder="Usuario" autocomplete="username">
+  <input id="p" type="password" placeholder="Contraseña" autocomplete="current-password">
+  <button class="btn" onclick="login()">Entrar</button>
+</div>
+<div class="panel" id="panelBox">
+  <header>
+    <h1>Admin Dental Sonrisa</h1>
+    <div>
+      <button class="btn ghost" onclick="logout()">Salir</button>
+      <button class="btn" onclick="save()">Guardar Cambios</button>
+    </div>
+  </header>
+  <div class="card">
+    <h3>Información General</h3>
+    <div class="row">
+      <div><label>Negocio</label><input id="negocio"></div>
+      <div><label>Slogan</label><input id="slogan"></div>
+      <div><label>Teléfono</label><input id="telefono"></div>
+      <div><label>WhatsApp</label><input id="whatsapp"></div>
+      <div><label>Dirección</label><input id="direccion"></div>
+      <div><label>Horario</label><input id="horario"></div>
+      <div><label>Instagram</label><input id="instagram"></div>
+    </div>
+    <label>Descripción</label>
+    <textarea id="descripcion"></textarea>
+  </div>
+  <div class="card"><h3>Servicios</h3><div id="servList"></div><button class="btn ghost" onclick="addServ()">+ Añadir servicio</button></div>
+  <div class="card"><h3>Reseñas</h3><div id="resList"></div><button class="btn ghost" onclick="addRes()">+ Añadir reseña</button></div>
+  <div class="card"><h3>FAQ</h3><div id="faqList"></div><button class="btn ghost" onclick="addFaq()">+ Añadir pregunta</button></div>
+  <p class="foot-note">Los cambios se guardan en data.json (descárgalo y súbelo al repositorio).</p>
+</div>
+<div class="toast" id="toast">Guardado ✓</div>
+<script>
+let D = {};
+const $ = id => document.getElementById(id);
+function toast(msg='Guardado ✓'){ const t=$('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2200); }
+async function loadData(){ try{ D = await (await fetch('data.json')).json(); }catch(e){ toast('No se pudo cargar data.json'); } }
+function login(){ const u=$('u').value.trim(), p=$('p').value.trim(); const c = D.admin || {usuario:'admin',clave:'admin'}; if(u===c.usuario && p===c.clave){ sessionStorage.setItem('dental_auth','1'); showPanel(); } else toast('Credenciales incorrectas'); }
+function logout(){ sessionStorage.removeItem('dental_auth'); location.reload(); }
+function showPanel(){ $('loginBox').style.display='none'; $('panelBox').classList.add('show'); fill(); }
+function fill(){ ['negocio','slogan','telefono','whatsapp','direccion','horario','instagram','descripcion'].forEach(k=>{ if($(k)) $(k).value = D[k]||''; }); renderServ(); renderRes(); renderFaq(); }
+function renderServ(){ const box=$('servList'); box.innerHTML=''; (D.servicios||[]).forEach((s,i)=>{ box.insertAdjacentHTML('beforeend', `\n      <div class="item">\n        <div class="row">\n          <div><label>Nombre</label><input data-k="servicios" data-i="${i}" data-f="nombre" value="${s.nombre||''}"></div>\n          <div><label>Precio</label><input data-k="servicios" data-i="${i}" data-f="precio" value="${s.precio||''}"></div>\n          <div><label>Imagen</label><input data-k="servicios" data-i="${i}" data-f="imagen" value="${s.imagen||''}"></div>\n          <div><label>Icono</label><input data-k="servicios" data-i="${i}" data-f="icono" value="${s.icono||''}"></div>\n        </div>\n        <label>Descripción</label>\n        <textarea data-k="servicios" data-i="${i}" data-f="descripcion">${s.descripcion||''}</textarea>\n        <span class="remove" onclick="delServ(${i})">Eliminar</span>\n      </div>`); }); }
+function addServ(){ D.servicios=D.servicios||[]; D.servicios.push({nombre:'Nuevo servicio',descripcion:'',precio:'Desde C$0',imagen:'img/sonrisa.jpg',icono:'🦷'}); renderServ(); }
+function delServ(i){ D.servicios.splice(i,1); renderServ(); }
+function renderRes(){ const box=$('resList'); box.innerHTML=''; (D.resenas||[]).forEach((r,i)=>{ box.insertAdjacentHTML('beforeend', `\n      <div class="item">\n        <div class="row">\n          <div><label>Nombre</label><input data-k="resenas" data-i="${i}" data-f="nombre" value="${r.nombre||''}"></div>\n          <div><label>Estrellas (1-5)</label><input type="number" min="1" max="5" data-k="resenas" data-i="${i}" data-f="estrellas" value="${r.estrellas||5}"></div>\n        </div>\n        <label>Texto</label>\n        <textarea data-k="resenas" data-i="${i}" data-f="texto">${r.texto||''}</textarea>\n        <span class="remove" onclick="delRes(${i})">Eliminar</span>\n      </div>`); }); }
+function addRes(){ D.resenas=D.resenas||[]; D.resenas.push({nombre:'Paciente',texto:'',estrellas:5}); renderRes(); }
+function delRes(i){ D.resenas.splice(i,1); renderRes(); }
+function renderFaq(){ const box=$('faqList'); box.innerHTML=''; (D.faq||[]).forEach((f,i)=>{ box.insertAdjacentHTML('beforeend', `\n      <div class="item">\n        <label>Pregunta</label><input data-k="faq" data-i="${i}" data-f="p" value="${f.p||''}">\n        <label>Respuesta</label><textarea data-k="faq" data-i="${i}" data-f="r">${f.r||''}</textarea>\n        <span class="remove" onclick="delFaq(${i})">Eliminar</span>\n      </div>`); }); }
+function addFaq(){ D.faq=D.faq||[]; D.faq.push({p:'Nueva pregunta',r:''}); renderFaq(); }
+function delFaq(i){ D.faq.splice(i,1); renderFaq(); }
+function save(){ ['negocio','slogan','telefono','whatsapp','direccion','horario','instagram','descripcion'].forEach(k=>{ if($(k)) D[k] = $(k).value; }); document.querySelectorAll('[data-k]').forEach(el=>{ const k=el.dataset.k,i=el.dataset.i,f=el.dataset.f; if(D[k] && D[k][i]) D[k][i][f] = el.type==='number'? parseInt(el.value)||0 : el.value; }); const blob = new Blob([JSON.stringify(D,null,2)],{type:'application/json'}); const a = document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='data.json'; a.click(); toast('data.json descargado ✓'); }
+(async()=>{ await loadData(); if(sessionStorage.getItem('dental_auth')==='1') showPanel(); })();
+</script>
+</body>
+</html>
